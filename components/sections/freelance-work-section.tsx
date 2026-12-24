@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { GradientCard, type GradientCardVariant } from "../ui/gradient-card";
 import { Badge } from "../ui/badge";
+import { Reveal } from "../layout/reveal";
 
 const featureBodyClass = "text-pretty text-[0.85rem] leading-[1.45] font-[600] text-white/88 lowercase";
 const tagClassName =
@@ -15,6 +16,12 @@ export const FREELANCE_PROJECTS: {
   features: string[];
   stack: string[];
   image: string;
+  /** "contain" for device mockups on a transparent canvas; screenshots default to "cover". */
+  imageFit?: "cover" | "contain";
+  /** Image for the hover preview on /freelance, when it should differ from `image`. */
+  previewImage?: string;
+  /** Extra screens shown below the main card on the case study page. */
+  gallery?: { src: string; caption: string }[];
 }[] = [
   {
     slug: "innew",
@@ -29,7 +36,7 @@ export const FREELANCE_PROJECTS: {
       "responsive layout tuned for every breakpoint",
     ],
     stack: ["Next.js", "Framer Motion"],
-    image: "/freelance/innew.png",
+    image: "/freelance/innew/cover.webp",
   },
   {
     slug: "apna-store",
@@ -44,7 +51,11 @@ export const FREELANCE_PROJECTS: {
       "self-service password reset for locked-out staff",
     ],
     stack: ["Next.js", "React", "TypeScript", "MongoDB", "TailwindCSS"],
-    image: "/freelance/apna-store.png",
+    image: "/freelance/apna-store/cover.webp",
+    gallery: [
+      { src: "/freelance/apna-store/analytics.webp", caption: "sales analytics with date-range filters" },
+      { src: "/freelance/apna-store/stock-logs.webp", caption: "a searchable log of every stock movement" },
+    ],
   },
   {
     slug: "elevate-developers",
@@ -59,7 +70,11 @@ export const FREELANCE_PROJECTS: {
       "a single popup lead form fed by every cta on the site",
     ],
     stack: ["HTML/CSS", "JavaScript", "Bootstrap", "Lenis"],
-    image: "/freelance/elevate-developers.png",
+    image: "/freelance/elevate-developers/cover.webp",
+    gallery: [
+      { src: "/freelance/elevate-developers/floor-plan.webp", caption: "3bhk/4bhk toggle with specs and floor plan" },
+      { src: "/freelance/elevate-developers/features.webp", caption: "project highlights and key numbers" },
+    ],
   },
   {
     slug: "stayfinder",
@@ -74,12 +89,34 @@ export const FREELANCE_PROJECTS: {
       "role-based admin dashboard for properties, bookings, and payouts",
     ],
     stack: ["Next.js", "React", "PostgreSQL", "Prisma", "PhonePe", "Inngest"],
-    image: "/freelance/stayfinder.png",
+    image: "/freelance/stayfinder/cover.webp",
+  },
+  {
+    slug: "turant-news",
+    name: "Turant News",
+    tone: "red",
+    tagline: "Local news, instantly in your language.",
+    body: "a mobile-first, user-generated news platform where people discover, create, and share short videos, images, and articles — while following creators and staying connected to what matters in their city and language.",
+    features: [
+      "multilingual feed personalized by location and language",
+      "short videos, image posts, and written articles created from one app",
+      "social discovery — follow creators, comment on posts, and save content for later",
+      "community rules, account privileges, and a blue badge after follower milestones",
+    ],
+    stack: [],
+    image: "/freelance/turant.png",
+    imageFit: "contain",
+    previewImage: "/freelance/turant-news/play-store.webp",
+    gallery: [
+      { src: "/freelance/turant-news/play-store.webp", caption: "live on google play" },
+      { src: "/freelance/turant-news/feed.webp", caption: "the news feed, with follows, saves, and comments" },
+      { src: "/freelance/turant-news/create.webp", caption: "sharing a video, with a built-in text editor" },
+    ],
   },
   {
     slug: "keanas-skin-clinic",
     name: "Keanas Skin Clinic",
-    tone: "pink",
+    tone: "rose",
     tagline: "A fast landing page built to convert paid social traffic.",
     body: "a single fast-loading page with no framework — trust built through credentials, press mentions, and a launch-day event instead of long clinical write-ups.",
     features: [
@@ -89,7 +126,11 @@ export const FREELANCE_PROJECTS: {
       "facebook pixel tracking wired in to measure ad performance",
     ],
     stack: ["HTML/CSS", "TailwindCSS", "JavaScript"],
-    image: "/freelance/keanas-skin-clinic.png",
+    image: "/freelance/keanas-skin-clinic/cover.webp",
+    gallery: [
+      { src: "/freelance/keanas-skin-clinic/gallery.webp", caption: "the custom depth-stack gallery" },
+      { src: "/freelance/keanas-skin-clinic/press.webp", caption: "press coverage that builds trust" },
+    ],
   },
   {
     slug: "booking-badhao",
@@ -104,7 +145,11 @@ export const FREELANCE_PROJECTS: {
       "add-ons defined once and reused across every location and menu item",
     ],
     stack: ["Turborepo", "React", "Next.js", "Express", "Prisma", "PostgreSQL"],
-    image: "/freelance/booking-badhao.png",
+    image: "/freelance/booking-badhao/cover.webp",
+    gallery: [
+      { src: "/freelance/booking-badhao/kitchen.webp", caption: "kitchen order board with waiter assignment" },
+      { src: "/freelance/booking-badhao/marketing.webp", caption: "the marketing hub for campaigns, loyalty, and offers" },
+    ],
   },
 ];
 
@@ -137,21 +182,23 @@ export function FreelanceProjectDetail({ project }: { project: (typeof FREELANCE
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 flex flex-wrap gap-1.5">
-                {project.stack.map((item) => (
-                  <span key={item} className={tagClassName}>
-                    {item}
-                  </span>
-                ))}
-              </div>
+              {project.stack.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-1.5">
+                  {project.stack.map((item) => (
+                    <span key={item} className={tagClassName}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-          <div className="relative min-h-56 w-full overflow-hidden rounded-[1.4rem] lg:min-h-0 lg:min-w-100 lg:flex-[0_1_46%]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[1.4rem] lg:self-center lg:min-w-100 lg:flex-[0_1_46%]">
             <Image
               src={project.image}
               alt={`${project.name} screenshot`}
               fill
-              className="object-cover object-top"
+              className={project.imageFit === "contain" ? "object-contain" : "object-cover"}
               sizes="(min-width: 1024px) 42vw, 100vw"
               priority
             />
@@ -159,5 +206,30 @@ export function FreelanceProjectDetail({ project }: { project: (typeof FREELANCE
         </div>
       </div>
     </GradientCard>
+  );
+}
+
+/** Supporting screens for a case study. Renders nothing for projects without a gallery. */
+export function FreelanceProjectGallery({ project }: { project: (typeof FREELANCE_PROJECTS)[number] }) {
+  if (!project.gallery?.length) return null;
+  return (
+    <div className={`mt-4 grid gap-x-4 gap-y-6 ${project.gallery.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+      {project.gallery.map((shot, index) => (
+        <Reveal key={shot.src} delay={index * 0.06}>
+          <figure>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] shadow-[0_0_1px_0_oklch(0_0_0_/_0.18),0_18px_34px_-24px_oklch(0_0_0_/_0.3)]">
+              <Image
+                src={shot.src}
+                alt={`${project.name}: ${shot.caption}`}
+                fill
+                className="object-cover"
+                sizes="(min-width: 1408px) 43rem, (min-width: 768px) 48vw, 94vw"
+              />
+            </div>
+            <figcaption className="text-ink-2 mt-3 px-1 text-[0.9rem] leading-[1.5] text-pretty">{shot.caption}</figcaption>
+          </figure>
+        </Reveal>
+      ))}
+    </div>
   );
 }

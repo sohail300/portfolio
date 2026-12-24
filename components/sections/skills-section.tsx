@@ -15,6 +15,8 @@ const SKILL_CATEGORIES: {
       { name: "JavaScript", icon: "/skills/language/javascript.png" },
       { name: "TypeScript", icon: "/skills/language/typescript.png" },
       { name: "Python", icon: "/skills/language/python.png" },
+      { name: "Kotlin", icon: "/skills/language/kotlin.svg" },
+      { name: "Rust", icon: "/skills/language/rust.svg" },
     ],
     delay: 0,
   },

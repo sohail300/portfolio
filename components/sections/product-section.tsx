@@ -10,6 +10,12 @@ const featureLabelClass =
 const featureBodyClass =
   "mt-2 text-[0.95rem] leading-[1.35] font-[650] text-pretty text-white lowercase";
 
+// Dark counterparts for light cards (Pixels), where white text wouldn't be readable.
+const featureLabelDarkClass =
+  "text-pretty text-[0.7rem] leading-none font-[620] text-foreground/70 uppercase";
+const featureBodyDarkClass =
+  "mt-2 text-[0.95rem] leading-[1.35] font-[650] text-pretty text-foreground lowercase";
+
 const GITHUB_ICON = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -63,12 +69,6 @@ export function ProductSection() {
         <SectionIntro
           heading="products"
           marginClassName="mb-7"
-          rightMaxWidthClassName="lg:max-w-[28rem]"
-          right={
-            <p className="text-ink-2 w-full text-[0.97rem] leading-[1.55] text-pretty">
-              Not projects but PRODUCTS.
-            </p>
-          }
         />
 
         <div className="grid gap-4">
@@ -83,7 +83,14 @@ export function ProductSection() {
                   <div className="flex h-full w-full flex-col gap-6 lg:flex-row lg:items-stretch">
                     <div className="flex min-w-0 flex-1 flex-col">
                       <div className="flex items-center gap-2">
-                        <Badge variant="label" uppercase={false} >
+                        <Badge
+                          variant="label"
+                          uppercase={false}
+                          href="https://visualiseai.sohailcodes.xyz/"
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          aria-label="Open VisualiseAI in a new tab"
+                        >
                           VisualiseAI
                         </Badge>
                         <BadgeLink
@@ -155,76 +162,82 @@ export function ProductSection() {
             </Reveal>
           </div>
 
-          {/* Turant News */}
+          {/* Pixels */}
           <Reveal
             delay={0.06}
             className="min-h-105 sm:min-h-112 lg:min-h-96 xl:min-h-100"
           >
-            <GradientCard variant="typescript">
-              <div className="relative z-10 flex h-full flex-col items-start p-5 text-white">
-                <div className="relative flex h-full w-full flex-col gap-7 overflow-hidden lg:flex-row lg:items-stretch">
+            <GradientCard variant="gold">
+              <div className="relative z-10 flex h-full flex-col items-start p-5 text-foreground">
+                <div className="relative flex h-full w-full flex-col gap-7 lg:flex-row lg:items-stretch">
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-center gap-2">
-                      <Badge variant="label" uppercase={false}>
-                        Turant News
+                      <Badge
+                        variant="label"
+                        uppercase={false}
+                        href="https://pixels.sohailcodes.xyz/"
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label="Open the Pixels website in a new tab"
+                      >
+                        Pixels
                       </Badge>
+                      <BadgeLink
+                        href="https://pixels.sohailcodes.xyz/"
+                        label="VIEW"
+                        ariaLabel="Open the Pixels website in a new tab"
+                      />
+                      <BadgeLink
+                        href="https://github.com/sohail300/pixels"
+                        label="CODE"
+                        ariaLabel="Open Pixels source on GitHub"
+                        icon={GITHUB_ICON}
+                      />
                     </div>
                     <div className="mt-6 flex max-w-144 flex-1 flex-col">
-                      <h3 className="font-display tracking-[-0.05em] text-balance text-[clamp(1.8rem,3.6vw,2.6rem)] max-w-132 leading-[1] font-black text-white">
-                        local news, instantly in your language.
+                      <h3 className="font-display tracking-[-0.05em] text-balance text-[clamp(1.8rem,3.6vw,2.6rem)] max-w-132 leading-[1] font-black text-foreground">
+                        wallpapers that learn your taste.
                       </h3>
-                      <p className="text-pretty text-[0.94rem] leading-[1.42] font-[620] mt-4 max-w-120 text-[oklch(1_0_0/0.84)] lowercase">
-                        A mobile-first, user-generated news platform where
-                        people discover, create, and share short videos,
-                        images, and articles — while following creators and
-                        staying connected to what matters in their city and
-                        language.
+                      <p className="text-pretty text-[0.94rem] leading-[1.42] font-[620] mt-4 max-w-120 text-foreground/80 lowercase">
+                        An Android app to browse, search, like, and save
+                        wallpapers. I built all of it: the mobile app, the API
+                        behind it, and the website that ships it.
                       </p>
                       <div className="mt-7 grid max-w-132 gap-x-6 gap-y-4 sm:grid-cols-2">
                         <div className="pt-3">
-                          <p className={featureLabelClass}>
-                            Multilingual Feed
-                          </p>
-                          <p className={featureBodyClass}>
-                            personalized content by location and language.
+                          <p className={featureLabelDarkClass}>Taste-based feed</p>
+                          <p className={featureBodyDarkClass}>
+                            ranks wallpapers by the categories you&apos;ve liked, with popular picks until then.
                           </p>
                         </div>
                         <div className="pt-3">
-                          <p className={featureLabelClass}>
-                            Create in Multiple Formats
-                          </p>
-                          <p className={featureBodyClass}>
-                            share short videos, image posts, or written
-                            articles from one app.
+                          <p className={featureLabelDarkClass}>Light on data</p>
+                          <p className={featureBodyDarkClass}>
+                            grids load small webp thumbnails instead of 1mb+ originals.
                           </p>
                         </div>
                         <div className="pt-3">
-                          <p className={featureLabelClass}>Social Discovery</p>
-                          <p className={featureBodyClass}>
-                            follow creators, comment on posts, and save
-                            content for later.
+                          <p className={featureLabelDarkClass}>In-app updates</p>
+                          <p className={featureBodyDarkClass}>
+                            checks github releases on launch and offers the newest apk.
                           </p>
                         </div>
                         <div className="pt-3">
-                          <p className={featureLabelClass}>
-                            Trust, Moderation &amp; Growth
-                          </p>
-                          <p className={featureBodyClass}>
-                            community rules, account privileges, and creator
-                            progression (blue badge after follower
-                            milestones).
+                          <p className={featureLabelDarkClass}>Stack</p>
+                          <p className={featureBodyDarkClass}>
+                            react native, expo, fastapi, supabase, next.js.
                           </p>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <div className="relative min-h-62 w-full min-w-0 overflow-hidden rounded-[1.4rem] lg:h-full lg:min-h-0 lg:flex-[0_1_45%]">
+                  <div className="relative min-h-80 w-full min-w-0 lg:min-h-0 lg:flex-[0_1_45%]">
                     <Image
-                      src="/freelance/turant.png"
-                      alt="Turant News app screenshot"
+                      src="/products/pixels-phone.webp"
+                      alt="Pixels app splash screen on a phone"
                       fill
-                      className="object-cover"
-                      sizes="(min-width: 1024px) 40vw, 90vw"
+                      className="object-contain drop-shadow-[0_22px_26px_oklch(0.45_0.1_80_/_0.4)]"
+                      sizes="(min-width: 1024px) 180px, 150px"
                     />
                   </div>
                 </div>
@@ -242,7 +255,14 @@ export function ProductSection() {
                 <div className="relative z-10 flex h-full flex-col items-start p-5 text-white">
                   <div className="relative flex h-full w-full flex-col">
                     <div className="flex items-center gap-2">
-                      <Badge variant="label" uppercase={false}>
+                      <Badge
+                        variant="label"
+                        uppercase={false}
+                        href="https://youtu.be/bKTTboHQMRI"
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label="Watch Hotstar Ad Muter demo on YouTube"
+                      >
                         Hotstar Ad Muter
                       </Badge>
                       <BadgeLink
@@ -305,7 +325,14 @@ export function ProductSection() {
                 <div className="relative z-10 flex h-full flex-col items-start p-5 text-white">
                   <div className="relative flex h-full w-full flex-col">
                     <div className="flex items-center gap-2">
-                      <Badge variant="label" uppercase={false}>
+                      <Badge
+                        variant="label"
+                        uppercase={false}
+                        href="https://e-kaksha.sohailcodes.xyz/"
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        aria-label="Open E-Kaksha in a new tab"
+                      >
                         E-Kaksha
                       </Badge>
                       <BadgeLink

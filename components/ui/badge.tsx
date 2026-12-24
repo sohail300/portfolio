@@ -30,6 +30,9 @@ export function Badge({
   const classes = [
     VARIANT_CLASSES[variant],
     variant === "label" && uppercase ? "uppercase" : "",
+    variant === "label" && href
+      ? "hover:bg-white hover:underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+      : "",
     className,
   ]
     .filter(Boolean)

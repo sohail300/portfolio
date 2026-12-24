@@ -2,6 +2,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { SiteNav } from "@/components/layout/site-nav";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/sections/hero-section";
+import { LiveProductsSection } from "@/components/sections/live-products-section";
 import { ProductSection } from "@/components/sections/product-section";
 import { FreelancingSection } from "@/components/sections/freelancing-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
@@ -18,6 +19,7 @@ export default function Home() {
         <Analytics />
         <SpeedInsights />
         <HeroSection />
+        <LiveProductsSection />
         <ProductSection />
         <ExperienceSection />
         <FreelancingSection />

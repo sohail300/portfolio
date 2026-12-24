@@ -93,6 +93,28 @@ const jsonLd = [
     ],
     description: SITE_DESCRIPTION,
   },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "Camora",
+    url: "https://www.getcamora.in",
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Android, Windows 11, Ubuntu",
+    description: "Use an Android phone as a webcam on Windows 11 and Ubuntu, over USB or Wi-Fi.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "AgencyTrack",
+    url: "https://www.agencytrack.site",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, Android",
+    description: "Client, project, invoice and payment management for freelancers and small agencies.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+    author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+  },
 ];
 
 export default function RootLayout({

@@ -5,7 +5,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { SiteNav } from "@/components/layout/site-nav";
 import { Footer } from "@/components/layout/footer";
 import { Reveal } from "@/components/layout/reveal";
-import { FREELANCE_PROJECTS, FreelanceProjectDetail, getFreelanceProject } from "@/components/sections/freelance-work-section";
+import { FREELANCE_PROJECTS, FreelanceProjectDetail, FreelanceProjectGallery, getFreelanceProject } from "@/components/sections/freelance-work-section";
 
 export function generateStaticParams() {
   return FREELANCE_PROJECTS.map((project) => ({ slug: project.slug }));
@@ -48,6 +48,7 @@ export default async function FreelanceProjectPage({ params }: { params: Promise
             <Reveal mode="load" className="min-h-105 sm:min-h-112 lg:min-h-96 xl:min-h-100">
               <FreelanceProjectDetail project={project} />
             </Reveal>
+            <FreelanceProjectGallery project={project} />
           </div>
         </section>
       </main>

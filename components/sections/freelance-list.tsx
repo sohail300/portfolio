@@ -15,6 +15,9 @@ const TONE_ACCENT: Record<GradientCardVariant, string> = {
   amethyst: "oklch(0.52 0.13 304)",
   gray: "oklch(0.46 0.013 260)",
   orange: "oklch(0.62 0.16 48)",
+  red: "oklch(0.57 0.15 25)",
+  rose: "oklch(0.6 0.16 355)",
+  gold: "oklch(0.62 0.125 88)",
 };
 
 const ARROW_ICON = (
@@ -114,14 +117,15 @@ export function FreelanceList() {
           style={{
             opacity: hovered !== null ? 1 : 0,
             borderColor: hovered !== null ? TONE_ACCENT[FREELANCE_PROJECTS[hovered].tone] : "transparent",
+            backgroundColor: hovered !== null ? TONE_ACCENT[FREELANCE_PROJECTS[hovered].tone] : undefined,
           }}
         >
           {hovered !== null && (
             <Image
-              src={FREELANCE_PROJECTS[hovered].image}
+              src={FREELANCE_PROJECTS[hovered].previewImage ?? FREELANCE_PROJECTS[hovered].image}
               alt=""
               fill
-              className="object-cover object-top"
+              className="object-cover"
               sizes="256px"
             />
           )}

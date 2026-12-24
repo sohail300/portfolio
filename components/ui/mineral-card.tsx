@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { Badge } from "./badge";
 
 export type MineralTone = "sage" | "sky" | "lilac" | "peach";
@@ -50,6 +51,8 @@ export function MineralCard({
   name,
   role,
   points,
+  href,
+  linkLabel = "View details",
 }: {
   tone?: MineralTone;
   color?: string;
@@ -58,6 +61,9 @@ export function MineralCard({
   name: string;
   role?: string;
   points: string[];
+  /** Makes the whole card a link to this route, with a visible `linkLabel` call to action at the bottom. */
+  href?: string;
+  linkLabel?: string;
 }) {
   const toneStyle = color ? toneVarsFromColor(color) : TONE_VARS[tone ?? "sage"];
   return (
@@ -123,6 +129,23 @@ export function MineralCard({
               ))}
             </ul>
           </div>
+          {/* The ::after stretches the link's hit area over the whole card (its nearest positioned
+              ancestor is the full-size content wrapper), so there's one link, not a nested pair. */}
+          {href ? (
+            <Link
+              href={href}
+              aria-label={`${linkLabel}: ${name}`}
+              className="text-foreground/90 inline-flex items-center gap-1.5 self-end text-[0.9rem] font-[620] outline-none after:absolute after:inset-0 after:rounded-[1.5rem] focus-visible:after:ring-3 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+            >
+              <span className="underline decoration-[var(--mineral-accent)] decoration-2 underline-offset-4">{linkLabel}</span>
+              <span
+                aria-hidden="true"
+                className="transition-[translate] duration-300 group-hover/mineral-card:translate-x-1 motion-reduce:transition-none"
+              >
+                →
+              </span>
+            </Link>
+          ) : null}
         </div>
       </div>
     </div>

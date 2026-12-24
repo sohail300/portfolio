@@ -2,7 +2,7 @@
 
 import { useId, type CSSProperties, type ReactNode } from "react";
 
-export type GradientCardVariant = "pink" | "green" | "typescript" | "amethyst" | "gray" | "orange";
+export type GradientCardVariant = "pink" | "green" | "typescript" | "amethyst" | "gray" | "orange" | "red" | "rose" | "gold" | "emerald";
 
 // NOTE: Tailwind's class scanner needs each arbitrary-value utility to appear as a complete,
 // literal token in source — it cannot pick up `shadow-[${shadow}]` built from a runtime
@@ -44,6 +44,30 @@ const VARIANT_STYLES: Record<GradientCardVariant, { outerClass: string; gradient
       "relative h-full w-full border border-line bg-paper-alt shadow-[0_0_1px_0_oklch(0_0_0_/_0.16),0_18px_34px_-24px_oklch(0_0_0_/_0.19),0_24px_44px_-24px_oklch(0.55_0.15_55_/_0.28),0_42px_78px_-34px_oklch(0.5_0.15_45_/_0.42)] rounded-[2rem] border-none",
     gradient:
       "radial-gradient(circle at 22% 26%, oklch(0.78 0.13 70) 0%, transparent 50%), radial-gradient(circle at 78% 30%, oklch(0.68 0.17 45) 0%, transparent 55%), radial-gradient(circle at 52% 102%, oklch(0.55 0.16 30) 0%, transparent 60%), oklch(0.62 0.16 48)",
+  },
+  red: {
+    outerClass:
+      "relative h-full w-full border border-line bg-paper-alt shadow-[0_0_1px_0_oklch(0_0_0_/_0.16),0_18px_34px_-24px_oklch(0_0_0_/_0.19),0_24px_44px_-24px_oklch(0.5_0.14_25_/_0.28),0_42px_78px_-34px_oklch(0.45_0.14_25_/_0.42)] rounded-[2rem] border-none",
+    gradient:
+      "radial-gradient(circle at 20% 24%, oklch(0.66 0.13 22) 0%, transparent 50%), radial-gradient(circle at 78% 28%, oklch(0.62 0.15 28) 0%, transparent 55%), radial-gradient(circle at 54% 102%, oklch(0.42 0.12 22) 0%, transparent 62%), oklch(0.57 0.15 25)",
+  },
+  rose: {
+    outerClass:
+      "relative h-full w-full border border-line bg-paper-alt shadow-[0_0_1px_0_oklch(0_0_0_/_0.16),0_18px_34px_-24px_oklch(0_0_0_/_0.19),0_24px_44px_-24px_oklch(0.52_0.15_355_/_0.28),0_42px_78px_-34px_oklch(0.47_0.15_355_/_0.42)] rounded-[2rem] border-none",
+    gradient:
+      "radial-gradient(circle at 20% 24%, oklch(0.68 0.14 353) 0%, transparent 50%), radial-gradient(circle at 78% 28%, oklch(0.65 0.16 350) 0%, transparent 55%), radial-gradient(circle at 54% 102%, oklch(0.44 0.15 2) 0%, transparent 62%), oklch(0.6 0.16 355)",
+  },
+  emerald: {
+    outerClass:
+      "relative h-full w-full border border-line bg-paper-alt shadow-[0_0_1px_0_oklch(0_0_0_/_0.16),0_18px_34px_-24px_oklch(0_0_0_/_0.19),0_24px_44px_-24px_oklch(0.45_0.1_163_/_0.28),0_42px_78px_-34px_oklch(0.4_0.09_163_/_0.42)] rounded-[2rem] border-none",
+    gradient:
+      "radial-gradient(circle at 20% 24%, oklch(0.6 0.11 166) 0%, transparent 50%), radial-gradient(circle at 78% 28%, oklch(0.52 0.11 160) 0%, transparent 55%), radial-gradient(circle at 54% 102%, oklch(0.34 0.07 168) 0%, transparent 62%), oklch(0.46 0.1 163)",
+  },
+  gold: {
+    outerClass:
+      "relative h-full w-full border border-line bg-paper-alt shadow-[0_0_1px_0_oklch(0_0_0_/_0.16),0_18px_34px_-24px_oklch(0_0_0_/_0.19),0_24px_44px_-24px_oklch(0.75_0.15_85_/_0.3),0_42px_78px_-34px_oklch(0.7_0.15_82_/_0.45)] rounded-[2rem] border-none",
+    gradient:
+      "radial-gradient(circle at 20% 24%, oklch(0.86 0.155 91) 0%, transparent 52%), radial-gradient(circle at 80% 30%, oklch(0.82 0.17 86) 0%, transparent 55%), radial-gradient(circle at 56% 104%, oklch(0.74 0.165 72) 0%, transparent 60%), oklch(0.8 0.168 84)",
   },
 };
 
