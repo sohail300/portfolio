@@ -67,8 +67,14 @@ export function ProductSection() {
         className="mx-auto w-full max-w-[88rem] px-[clamp(1.25rem,3vw,2rem)]"
       >
         <SectionIntro
-          heading="products"
+          heading="projects"
           marginClassName="mb-7"
+          rightMaxWidthClassName="lg:max-w-[28rem]"
+          right={
+            <p className="text-ink-2 w-full text-[0.97rem] leading-[1.55] text-pretty">
+              Side projects that refused to stay on localhost.
+            </p>
+          }
         />
 
         <div className="grid gap-4">
