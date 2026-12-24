@@ -238,7 +238,7 @@ export function ProductSection() {
               delay={0.12}
               className="min-h-105 sm:min-h-113 lg:h-full lg:min-h-121 xl:min-h-125"
             >
-              <GradientCard variant="green">
+              <GradientCard variant="typescript">
                 <div className="relative z-10 flex h-full flex-col items-start p-5 text-white">
                   <div className="relative flex h-full w-full flex-col">
                     <div className="flex items-center gap-2">
