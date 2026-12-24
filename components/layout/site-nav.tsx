@@ -5,8 +5,8 @@ import Link from "next/link";
 import { LiquidGlass } from "./liquid-glass";
 
 const NAV_LINKS = [
-  { href: "/#products", label: "Products" },
   { href: "/#work", label: "Projects" },
+  { href: "/#products", label: "Products" },
   { href: "/#experience", label: "Experience" },
   { href: "/#freelancing", label: "Freelance" },
   { href: "/#skills", label: "Skills" },

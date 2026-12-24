@@ -110,7 +110,7 @@ const jsonLd = [
     name: "AgencyTrack",
     url: "https://www.agencytrack.site",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, Android",
+    operatingSystem: "Web",
     description: "Client, project, invoice and payment management for freelancers and small agencies.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
     author: { "@type": "Person", name: SITE_NAME, url: SITE_URL },

@@ -18,6 +18,7 @@ const TONE_ACCENT: Record<GradientCardVariant, string> = {
   red: "oklch(0.57 0.15 25)",
   rose: "oklch(0.6 0.16 355)",
   gold: "oklch(0.62 0.125 88)",
+  emerald: "oklch(0.46 0.1 163)",
 };
 
 const ARROW_ICON = (

@@ -19,8 +19,8 @@ export default function Home() {
         <Analytics />
         <SpeedInsights />
         <HeroSection />
-        <LiveProductsSection />
         <ProductSection />
+        <LiveProductsSection />
         <ExperienceSection />
         <FreelancingSection />
         <DesignsSection />
