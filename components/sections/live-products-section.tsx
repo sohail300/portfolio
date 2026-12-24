@@ -24,24 +24,6 @@ const DOWNLOAD_ICON = (
   </svg>
 );
 
-const APP_ICON = (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    className="size-3.5"
-  >
-    <rect x="3" y="4" width="18" height="16" rx="2.5" />
-    <path d="M3 9h18" />
-    <path d="M9 9v11" />
-  </svg>
-);
-
 type LiveProduct = {
   name: string;
   variant: GradientCardVariant;
@@ -91,10 +73,10 @@ const LIVE_PRODUCTS: LiveProduct[] = [
     links: [
       { href: "https://www.agencytrack.site/", label: "VIEW", ariaLabel: "Open the AgencyTrack website in a new tab" },
       {
-        href: "https://app.agencytrack.site/",
-        label: "OPEN APP",
-        ariaLabel: "Open the AgencyTrack app in a new tab",
-        icon: APP_ICON,
+        href: "https://www.agencytrack.site/download",
+        label: "DOWNLOAD",
+        ariaLabel: "Open the AgencyTrack download page in a new tab",
+        icon: DOWNLOAD_ICON,
       },
     ],
     visual: <AgencyTrackVisual />,
